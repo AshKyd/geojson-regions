@@ -49,5 +49,6 @@
 	header @povSvg Content-Disposition `attachment; filename="{re.povSvg.1}-{re.povSvg.2}.svg"`
 
 	header /countries/* Cache-Control "public, max-age=86400"
-	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	# SvelteKit's hashed JS/CSS. HTML and /_app/version.json keep the default so deploys show at once.
+	header /_app/immutable/* Cache-Control "public, max-age=31536000, immutable"
 }

@@ -129,92 +129,6 @@ table {
   border-spacing: 0;
 }
 
-/** fonts **/
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-Bold.woff2") format("woff2");
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-ExtraBold.woff2") format("woff2");
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-Black.woff2") format("woff2");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-ExtraLight.woff2") format("woff2");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-Light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-Regular.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Work Sans";
-  src: url("/work-sans/subset-WorkSans-Thin.woff2") format("woff2");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-/**
- * Fallback face tuned to Work Sans metrics, so the swap from Arial to Work Sans barely moves layout.
- * Overrides are approximations; tweak size-adjust if a shift remains.
- */
-@font-face {
-  font-family: "Work Sans Fallback";
-  src: local("Arial");
-  size-adjust: 107%;
-  ascent-override: 87%;
-  descent-override: 23%;
-  line-gap-override: 0%;
-}
-
 /** svelte-akui's root paints its own background; keep the page gradient visible. */
 .akui-root {
   /* !important: UIRoot's own scoped rule is more specific than this one. */
@@ -268,6 +182,13 @@ table {
 /** Site styles */
 :root {
   color-scheme: light dark;
+  /*
+   * Native fonts only, so text paints without waiting on a download (it's the LCP element).
+   * system-ui has real 100 and 900 weights on iOS/macOS (SF Pro) and Android (Roboto).
+   */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Windows has no thin sans; Windows 11's Segoe UI Variable Display Light is the lightest clean one. */
+  --font-sans-thin: "Segoe UI Variable Display", var(--font-sans);
   --bg: linear-gradient(to bottom right, #5433ff, #20bdff, #a5fecb);
   --text: white;
   --app-bg: white;
@@ -318,7 +239,7 @@ table {
   }
 }
 body {
-  font-family: "Work Sans", "Work Sans Fallback", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 300;
   padding: 1rem;
   background: var(--bg);
@@ -343,19 +264,20 @@ body {
   margin-top: 2rem;
 }
 .page-header__heading {
-  font-family: "Work Sans", "Work Sans Fallback", sans-serif;
   font-weight: 900;
   font-size: 2.8rem;
-  /* Explicit line height + min-height reserve the heading's box so the font swap can't resize it. */
+  /* Explicit line height + min-height reserve the heading's box before the text paints. */
   line-height: 1.15;
   min-height: 1.15em;
   text-transform: uppercase;
-  letter-spacing: 0.2rem;
+  /* A touch of tracking so the system Black faces (SF, Roboto, Segoe) don't crowd in uppercase. */
+  letter-spacing: 0.01em;
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 .page-header__intro {
-  font-family: "Work Sans", "Work Sans Fallback", sans-serif;
+  font-family: var(--font-sans-thin);
+  letter-spacing: -0.01em;
   font-size: 2.8rem;
   line-height: 1.15;
   min-height: 1.15em;
@@ -398,9 +320,8 @@ body {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   font-weight: 300;
 }
-/* Fixed line box so the header's height is the same before and after the font swap. */
+/* Fixed line box so the header's height doesn't depend on the platform font's metrics. */
 .app-header h2 {
-  font-family: "Work Sans", "Work Sans Fallback", sans-serif;
   line-height: 1.5;
   min-height: 1.5em;
 }

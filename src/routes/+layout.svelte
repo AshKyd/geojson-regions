@@ -9,7 +9,7 @@
 	<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
 	<link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
 	<link rel="manifest" href="/web-app-manifest.json" />
-	<link rel="preload" as="fetch" href="/countries/110m/all.geojson" crossorigin="anonymous" />
+	<!-- No preload for the world geojson: it isn't needed for first paint and would compete with CSS on slow mobiles. -->
 </svelte:head>
 
 {@render children()}
