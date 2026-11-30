@@ -17,6 +17,7 @@
 		type Resolution
 	} from '#lib/utils/countries.ts';
 	import { saveJson } from '#lib/utils/saveJson.ts';
+	import { SITE_URL } from '#lib/constants.ts';
 
 	/** Point-of-view codes and names; empty until `povs.json` loads (or if it hasn't been generated yet). */
 	let povs = $state<Record<string, string>>({});
@@ -88,8 +89,10 @@
 	/>
 	<meta property="og:title" content="GeoJSON Maps" />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://geojson-maps.kyd.au/" />
-	<meta property="og:image" content="https://geojson-maps.kyd.au/og-image.png" />
+	<!-- Inbound links add query strings (?ref=, ?utm_source=), which Google treats as duplicate pages. -->
+	<link rel="canonical" href="{SITE_URL}/" />
+	<meta property="og:url" content="{SITE_URL}/" />
+	<meta property="og:image" content="{SITE_URL}/og-image.png" />
 	<meta name="google-site-verification" content="ga7oKI1DWjrLAT6A_ET831BJDiMxxNpACzUerFAxPrU" />
 </svelte:head>
 
