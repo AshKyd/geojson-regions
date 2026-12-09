@@ -19,6 +19,10 @@ export default defineConfig({
 			// Fully prerendered; Caddy serves the output, including the pre-compressed .br files.
 			adapter: adapter({ fallback: '404.html' }),
 
+			// Inline every stylesheet (the largest is ~16KB) so first paint doesn't wait on a round trip
+			// per CSS file. Costs a few KB of Brotli per page, which is cheaper than the requests on mobile.
+			inlineStyleThreshold: 20_000,
+
 			prerender: {
 				// Outlines are committed only as .geojson.br, which the crawler can't see under the .geojson
 				// URL the pages link to. Caddy and the dev server serve those; anything else 404ing is a real error.

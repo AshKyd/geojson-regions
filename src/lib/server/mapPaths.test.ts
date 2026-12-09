@@ -24,6 +24,15 @@ describe('loadCountry map', () => {
 		assert.ok(details.map.neighbours.every(({ d }) => d.startsWith('M')));
 	});
 
+	it('clips far-reaching neighbours to the frame', async () => {
+		// Jersey is tiny, so the map is zoomed right in; Russia and the USA reach into view only
+		// through their bounding boxes and used to ship their whole outlines.
+		const details = await loadCountry('natural-earth', 'JEY');
+		assert.ok(details);
+		const neighbourBytes = details.map.neighbours.reduce((total, { d }) => total + d.length, 0);
+		assert.ok(neighbourBytes < 50_000, `neighbours are ${neighbourBytes} bytes`);
+	});
+
 	it('frames the map for a custom size', async () => {
 		const wide = await loadCountry('natural-earth', 'AUS', { width: 1200, height: 630 });
 		const normal = await loadCountry('natural-earth', 'AUS');

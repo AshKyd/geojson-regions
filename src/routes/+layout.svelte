@@ -1,6 +1,11 @@
 <script lang="ts">
+	import { configureIcons } from 'svelte-akui';
 	import type { LayoutProps } from './$types';
 	import '../app.css';
+
+	// Icons are copied into static/ at build time (`npm run icons`) and fetched one by one when shown,
+	// so no icon list is bundled into the page's JS.
+	configureIcons({ baseUrl: '/bootstrap-icons' });
 
 	let { children }: LayoutProps = $props();
 </script>

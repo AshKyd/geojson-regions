@@ -27,6 +27,9 @@ vite.config.ts.timestamp-*
 scripts/node_modules
 go-local.sh
 
+# Copied from node_modules by `npm run icons`
+/static/bootstrap-icons
+
 # Core dumps
 core
 

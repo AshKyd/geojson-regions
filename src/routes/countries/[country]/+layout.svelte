@@ -60,7 +60,7 @@
 <!--
 	The map lives here rather than in each page, so moving between a country's points of view keeps
 	the same component and the old map can cross-fade into the new one. Each map is projected at build
-	time (the site is static), so it's already in the page when it loads.
+	time (the site is static) and drawn in the browser from the page's data (see CountryShape).
 -->
 <div class="app mb">
 	<div class="app-header">

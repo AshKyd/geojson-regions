@@ -5,6 +5,9 @@ export const SHAPE_WIDTH = 960;
 export const SHAPE_HEIGHT = 540;
 export const SHAPE_PADDING = 24;
 
+/** How far outside the frame, in pixels, drawn shapes are clipped; wider than the thickest stroke. */
+const CLIP_MARGIN = 10;
+
 /** Longitude span, in degrees, beyond which a shape is treated as wrapping all the way round. */
 const POLAR_WRAP_SPAN = 359;
 /** Absolute latitude a wrapping shape must reach to count as sitting on a pole. */
@@ -40,15 +43,26 @@ export const framingProjection = (
 	}: { width?: number; height?: number; padding?: number } = {}
 ) => {
 	const [longitude, latitude] = globeCentre(feature);
-	return geoOrthographic()
-		.rotate([-longitude, -latitude])
-		.fitExtent(
-			[
-				[padding, padding],
-				[width - padding, height - padding]
-			],
-			feature
-		);
+	return (
+		geoOrthographic()
+			.rotate([-longitude, -latitude])
+			.fitExtent(
+				[
+					[padding, padding],
+					[width - padding, height - padding]
+				],
+				feature
+			)
+			// Cut drawn shapes off just outside the frame. Zoomed in on a small country, a neighbour
+			// that only grazes the view (France beside Jersey, or Russia, whose box spans the globe)
+			// would otherwise ship its whole outline, hundreds of KB of points nobody can see.
+			// The margin keeps the cut edges and their strokes out of sight. Projecting single
+			// points, as the scale bar and `isBoxInView` do, isn't affected.
+			.clipExtent([
+				[-CLIP_MARGIN, -CLIP_MARGIN],
+				[width + CLIP_MARGIN, height + CLIP_MARGIN]
+			])
+	);
 };
 
 /** Scale (globe radius) when the whole globe just fits the map's height; a country's zoom is measured against it. */

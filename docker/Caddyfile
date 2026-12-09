@@ -49,6 +49,8 @@
 	header @povSvg Content-Disposition `attachment; filename="{re.povSvg.1}-{re.povSvg.2}.svg"`
 
 	header /countries/* Cache-Control "public, max-age=86400"
+	# Self-hosted Bootstrap Icons (`npm run icons`). Unhashed names, so a week rather than immutable.
+	header /bootstrap-icons/* Cache-Control "public, max-age=604800"
 	# SvelteKit's hashed JS/CSS. HTML and /_app/version.json keep the default so deploys show at once.
 	header /_app/immutable/* Cache-Control "public, max-age=31536000, immutable"
 }
